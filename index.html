@@ -783,13 +783,16 @@ function updateType(data){
  for(const [key,value] of Object.entries(typePrefs))remember(key,value)
  keepPlace(applyType)
 }
+function readingEdge(){
+ return $('#bar').getBoundingClientRect().bottom+($('.toc-toggle')?.offsetHeight||0)
+}
 function keepPlace(change){
- const y=$('#bar').getBoundingClientRect().bottom+52
- const ref=$$('.reading [id]').find(v=>v.getBoundingClientRect().bottom>y)
- const prev=ref?.getBoundingClientRect().top
+ const edge=readingEdge()
+ const ref=$$('.reading [id]').find(v=>v.getBoundingClientRect().bottom>edge+8)
+ const prev=ref?ref.getBoundingClientRect().top-edge:0
  change()
  const after=ref&&document.getElementById(ref.id)
- if(after&&scrollY>0)scrollBy(0,after.getBoundingClientRect().top-prev)
+ if(after&&scrollY>0)scrollBy(0,after.getBoundingClientRect().top-readingEdge()-prev)
  progress()
 }
 applyType()
