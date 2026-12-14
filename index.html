@@ -789,10 +789,12 @@ function readingEdge(){
 function keepPlace(change){
  const edge=readingEdge()
  const ref=$$('.reading [id]').find(v=>v.getBoundingClientRect().bottom>edge+8)
- const prev=ref?ref.getBoundingClientRect().top-edge:0
+ // Section padding changes between single-language and parallel layouts.
+ const top=block=>(block.querySelector('h2,h3')||block).getBoundingClientRect().top
+ const prev=ref?top(ref)-edge:0
  change()
  const after=ref&&document.getElementById(ref.id)
- if(after&&scrollY>0)scrollBy(0,after.getBoundingClientRect().top-readingEdge()-prev)
+ if(after&&scrollY>0)scrollBy(0,top(after)-readingEdge()-prev)
  progress()
 }
 applyType()
@@ -941,7 +943,7 @@ function setupOutline(){
  sections=[]
  activeLink=null
  if(!toc)return
- const start=current.key==='guide'?pick(['示例指令','Example prompt']):pick(['概览','Overview'])
+ const start=pick(['概览','Overview'])
  const label=pick(['本页目录','On this page'])
  const title=icon('outline',17)+' '+label
  const links=toc.innerHTML
